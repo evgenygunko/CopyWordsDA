@@ -56,12 +56,13 @@
                    VerticalOptions="Center"
                    Text="Dictionary mode"/>
             <Switch Grid.Row="0" Grid.Column="1"
+                   AutomationId="DictionaryModeSwitch"
                    IsToggled="{Binding ShowAnkiButton, Converter={StaticResource InvertedBoolConverter}}" />
         </Grid>
 
         <!-- Section "Anki settings" -->
-        <VerticalStackLayout IsVisible="{Binding ShowAnkiButton, Converter={StaticResource InvertedBoolConverter}}">
-            <Label Text="Anki settings" Margin="20,10,10,0" FontSize="{StaticResource FontSizeSubtitle}" />
+        <VerticalStackLayout IsVisible="{Binding ShowAnkiButton}">
+            <Label AutomationId="AnkiSettingsTitle" Text="Anki settings" Margin="20,10,10,0" FontSize="{StaticResource FontSizeSubtitle}" />
             <!-- Anki Deck Name Danish -->
             <Label IsVisible="{Binding IsDanishDictionaryEnabled}" Text="Deck name (Danish):" Margin="20,10,10,0" Style="{StaticResource SettingsLabelStyleAndroid}" />
             <Picker IsVisible="{Binding IsDanishDictionaryEnabled}" Margin="20,0,20,0"
