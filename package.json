@@ -4,6 +4,10 @@
   "description": "This is a helper tool for adding new Danish words into [Anki](http://ankisrs.net/).",
   "main": "index.js",
   "scripts": {
+    "deploy:android": "powershell -NoProfile -File scripts/Deploy-App.ps1 -Platform Android",
+    "deploy:windows": "powershell -NoProfile -File scripts/Deploy-App.ps1 -Platform Windows",
+    "test:ui:android": "npm run deploy:android && dotnet test tests/CopyWords.UITests.Android/CopyWords.UITests.Android.csproj",
+    "test:ui:windows": "npm run deploy:windows && dotnet test tests/CopyWords.UITests.Windows/CopyWords.UITests.Windows.csproj",
     "prettier:check": "prettier --check .",
     "prettier:write": "prettier --write .",
     "prettier:fix-changed": "yarn pretty-quick --branch=origin/master"

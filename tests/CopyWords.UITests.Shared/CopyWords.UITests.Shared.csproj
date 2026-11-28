@@ -8,14 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="**\*.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Roslynator.Analyzers">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
+    <Content Include="**\*.cs" Exclude="bin\**;obj\**" />
   </ItemGroup>
 
 </Project>
