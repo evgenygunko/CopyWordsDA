@@ -10,6 +10,14 @@ This repository contains the .NET MAUI client and its shared application logic.
 
 ## Git and Azure DevOps pull request workflow
 
+Before creating a PR or completing (merging) an existing PR in this repository:
+
+- Run `npm run test:ui:android` against the final changes, in addition to the validation required above. This builds and deploys the current Debug app and runs the Android Appium tests locally.
+- Require all UI tests to pass; failed, skipped, or zero tests do not satisfy this check. Rerun if application or test code changes after validation.
+- If prerequisites are unavailable or validation fails, stop before creating or completing the PR and report the blocker. Do not silently skip this check. A waiver requires an explicit user instruction.
+- Report the UI test results and the timestamped directory under `TestResults/AndroidUI/` in the PR description and final response.
+- This is a local Codex workflow requirement, not a server-side Azure DevOps merge policy.
+
 When the user explicitly asks to commit a change and create a pull request:
 
 - Preserve unrelated and pre-existing user changes. Commit only files belonging to the requested change.

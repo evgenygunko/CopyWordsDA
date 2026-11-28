@@ -30,6 +30,26 @@ public abstract class BaseTest
 
     public AppiumDriver App { get; private set; } = null!;
 
+    [TearDown]
+    public void CaptureFailureScreenshot()
+    {
+        if (TestContext.CurrentContext.Result.Outcome.Status != NUnit.Framework.Interfaces.TestStatus.Failed || App is null)
+        {
+            return;
+        }
+
+        try
+        {
+            var path = Path.Combine(TestContext.CurrentContext.WorkDirectory, $"failure-{Guid.NewGuid():N}.png");
+            App.GetScreenshot().SaveAsFile(path);
+            TestContext.AddTestAttachment(path, "UI test failure");
+        }
+        catch (Exception ex)
+        {
+            TestContext.Error.WriteLine($"Could not capture failure screenshot: {ex.Message}");
+        }
+    }
+
     [OneTimeTearDown]
     public void TearDownAppium()
     {

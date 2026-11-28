@@ -44,6 +44,25 @@ dotnet test tests/CopyWords.UITests.Windows/CopyWords.UITests.Windows.csproj
 dotnet test tests/CopyWords.UITests.Android/CopyWords.UITests.Android.csproj
 ```
 
+### Required Android check before a PR
+
+`npm run test:ui:android` invokes `scripts/Test-AndroidUI.ps1`. Set `ANDROID_HOME`
+and `JAVA_HOME`, install Appium and UiAutomator2, and start exactly one authorized
+Android device or emulator before running it. The script checks prerequisites,
+builds and installs the current Debug app using `Deploy-App.ps1`, then runs the
+Android tests. It preserves existing app data and MAUI fast-deployment files.
+UI tests can modify the Debug app's settings; use a dedicated test emulator.
+
+Each test run writes a TRX report under the ignored
+`TestResults/AndroidUI/<timestamp>/` directory. Failed tests attempt to attach a
+screenshot to the test result; setup failures may have no screenshot. Failures,
+skipped tests, and empty test runs fail the command.
+
+`AGENTS.md` requires this check before Codex creates or completes a PR, including
+rerunning after further application or test changes. Missing prerequisites block
+that workflow until resolved or explicitly waived by the user. This local rule
+does not enforce Azure DevOps branch policies for other users or tools.
+
 The npm commands require Node.js/npm and Windows PowerShell. They build Debug
 apps matching the package IDs in AppiumSetup.cs. Android deployment requires a
 running emulator or connected device; use one device at a time. Windows deployment
