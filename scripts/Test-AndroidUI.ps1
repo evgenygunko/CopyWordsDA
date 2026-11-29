@@ -8,8 +8,9 @@ try {
             throw "Install $command before running Android UI tests."
         }
     }
+    $java = if ($env:OS -eq 'Windows_NT') { 'bin/java.exe' } else { 'bin/java' }
     if ([string]::IsNullOrWhiteSpace($env:JAVA_HOME) -or
-        -not (Test-Path -LiteralPath (Join-Path $env:JAVA_HOME 'bin/java.exe'))) {
+        -not (Test-Path -LiteralPath (Join-Path $env:JAVA_HOME $java))) {
         throw 'Set JAVA_HOME to your JDK directory before running Android UI tests.'
     }
     $drivers = & appium driver list --installed --json
@@ -20,7 +21,8 @@ try {
     }
 
     # Run deployment in a child process because it propagates native failures with exit.
-    & powershell -NoProfile -File (Join-Path $PSScriptRoot 'Deploy-App.ps1') -Platform Android
+    $powerShell = (Get-Process -Id $PID).Path
+    & $powerShell -NoProfile -File (Join-Path $PSScriptRoot 'Deploy-App.ps1') -Platform Android
     if ($LASTEXITCODE -ne 0) { throw 'Android build/deployment failed; UI tests were not run.' }
 
     $results = Join-Path $repositoryRoot ("TestResults/AndroidUI/" + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))

@@ -6,17 +6,20 @@ This repository contains the .NET MAUI client and its shared application logic.
 
 - For client-only logic changes, run `dotnet test tests/CopyWords.Core.Tests/CopyWords.Core.Tests.csproj` from this repository root.
 - For changes affecting the MAUI application, also run the smallest relevant `dotnet build` that supports the current platform.
+- For MAUI UI features and fixes, use DevFlow MCP when available to inspect the running Debug app and verify the affected screen or interaction. For bug fixes, reproduce the issue before editing when practical. If MCP is unavailable, use the `maui devflow` CLI and report any live checks you could not perform.
 - If validation cannot run because of environment limitations, report that explicitly.
 
 ## Git and Azure DevOps pull request workflow
 
+Before every commit, run `npm run prettier:fix-changed` from the repository root. Review the resulting diff and stage the formatting changes that belong to the commit.
+
 Before creating a PR or completing (merging) an existing PR in this repository:
 
-- Run `npm run test:ui:android` against the final changes, in addition to the validation required above. This builds and deploys the current Debug app and runs the Android Appium tests locally.
-- Require all UI tests to pass; failed, skipped, or zero tests do not satisfy this check. Rerun if application or test code changes after validation.
-- If prerequisites are unavailable or validation fails, stop before creating or completing the PR and report the blocker. Do not silently skip this check. A waiver requires an explicit user instruction.
-- Report the UI test results and the timestamped directory under `TestResults/AndroidUI/` in the PR description and final response.
-- This is a local Codex workflow requirement, not a server-side Azure DevOps merge policy.
+- Ask whether the user wants to run `npm run test:ui:android`, unless they have already answered for this PR operation. If they opt in, run it against the final changes. This builds and deploys the current Debug app and runs the Android Appium tests locally.
+- The Android check uses PowerShell 7 (`pwsh`) on macOS and Windows PowerShell (`powershell.exe`) on Windows. Set `JAVA_HOME` and `ANDROID_HOME`, install Appium and its UiAutomator2 driver, and start one authorized Android emulator or device.
+- If the user opts in, require all UI tests to pass. Failed, skipped, or zero tests do not satisfy this check. Rerun if application or test code changes after validation. If the run is blocked or fails, report what happened and ask whether to proceed.
+- If the user chooses to skip the run, proceed with the other required validation. Record the user's choice or the test outcome in the PR description and final response. Include the timestamped `TestResults/AndroidUI/` directory when generated.
+- This choice applies to the local Codex workflow. Azure DevOps branch policies and the other validation requirements still apply.
 
 When the user explicitly asks to commit a change and create a pull request:
 

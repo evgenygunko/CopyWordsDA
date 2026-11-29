@@ -14,7 +14,8 @@ try {
         if ([string]::IsNullOrWhiteSpace($env:ANDROID_HOME)) {
             throw 'Set ANDROID_HOME to your Android SDK directory before deploying.'
         }
-        $adb = Join-Path $env:ANDROID_HOME 'platform-tools/adb.exe'
+        $adbExecutable = if ($env:OS -eq 'Windows_NT') { 'adb.exe' } else { 'adb' }
+        $adb = Join-Path $env:ANDROID_HOME "platform-tools/$adbExecutable"
         if (-not (Test-Path -LiteralPath $adb)) {
             throw 'Set ANDROID_HOME to your Android SDK directory before deploying.'
         }

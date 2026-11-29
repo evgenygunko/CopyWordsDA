@@ -14,6 +14,9 @@ using CopyWords.Parsers;
 using CopyWords.Parsers.Services;
 using FluentValidation;
 using Microsoft.Extensions.Logging;
+#if DEBUG
+using Microsoft.Maui.DevFlow.Agent;
+#endif
 using Syncfusion.Maui.Core.Hosting;
 using Syncfusion.Maui.Toolkit.Hosting;
 
@@ -81,6 +84,7 @@ public static class MauiProgram
 
 #if DEBUG
         builder.Logging.AddDebug();
+        builder.AddMauiDevFlowAgent();
 #endif
         // Proxies for .net classes which don't have interfaces
         builder.Services.AddSingleton<IShellService, ShellService>();
