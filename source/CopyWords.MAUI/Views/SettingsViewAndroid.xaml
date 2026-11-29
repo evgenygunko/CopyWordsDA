@@ -29,6 +29,7 @@
                                VerticalOptions="Center"
                                Text="{Binding Title}" />
                         <Switch Grid.Column="1"
+                                AutomationId="{Binding LanguageKey, StringFormat='DictionaryOption{0}'}"
                                 IsToggled="{Binding IsEnabled}" />
                     </Grid>
                 </DataTemplate>

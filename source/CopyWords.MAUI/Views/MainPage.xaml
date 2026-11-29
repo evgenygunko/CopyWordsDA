@@ -32,6 +32,7 @@
         </ToolbarItem>-->
 
         <ToolbarItem
+                AutomationId="DictionaryToolbarItem"
                 Command="{Binding SelectDictionaryCommand}"
                 Text="{Binding DictionaryName}">
             <ToolbarItem.IconImageSource>
@@ -82,6 +83,7 @@
 
                     <editors:SfAutocomplete
                             x:Name="autocomplete"
+                            AutomationId="LookupAutocomplete"
                             BackgroundColor="{DynamicResource AutocompleteBackgroundColor}"
                             TextColor="{DynamicResource AutocompleteTextColor}"
                             ShowBorder="False"

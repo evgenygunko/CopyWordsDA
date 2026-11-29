@@ -55,6 +55,7 @@
 
             <!-- Play sound -->
             <SfButton
+                    AutomationId="PlaySoundButton"
                     Margin="{OnPlatform '0,0,5,3', Android='2,0,5,3'}"
                     WidthRequest="44" HeightRequest="44"
                     ToolTipProperties.Text="Play sound"
@@ -82,6 +83,7 @@
 
             <!-- Save sound file -->
             <SfButton
+                    AutomationId="SaveSoundButton"
                     Margin="0,0,8,3"
                     WidthRequest="44" HeightRequest="44"
                     ToolTipProperties.Text="Save sound file"
