@@ -165,6 +165,40 @@ namespace CopyWords.Parsers.Tests
         }
 
         [TestMethod]
+        [DataRow("123", "ciento veintitrés", "one hundred twenty-three")]
+        [DataRow("589", "quinientos ochenta y nueve", "five hundred eighty-nine")]
+        public async Task LookUpWordAsync_ForSpanishDictNumber_ReturnsSpanishDefinition(
+            string searchTerm, string spanish, string english)
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "TestPages", "SpanishDict", $"{searchTerm}.json");
+            string json = File.ReadAllText(path);
+            string html = $"<script>window.SD_COMPONENT_DATA = {json};</script>";
+
+            var downloader = new Mock<IFileDownloader>();
+            downloader.Setup(x => x.DownloadPageAsync(
+                SpanishDictPageParser.SpanishDictBaseUrl + searchTerm, Encoding.UTF8, CancellationToken.None))
+                .ReturnsAsync(html);
+
+            var sut = new LookUpWord(Mock.Of<IDDOPageParser>(), new SpanishDictPageParser(), downloader.Object);
+            WordModel? result = await sut.LookUpWordAsync(searchTerm, "Spanish", CancellationToken.None);
+
+            result.Should().NotBeNull();
+            result!.Word.Should().Be(searchTerm);
+            result.Definition.Headword.Original.Should().Be(spanish);
+            result.Variants.Should().BeEmpty();
+
+            Context context = result.Definition.Contexts.Should().ContainSingle().Which;
+            context.Position.Should().Be("1");
+            context.ContextEN.Should().Be("(number)");
+
+            Meaning meaning = context.Meanings.Should().ContainSingle().Which;
+            meaning.Original.Should().Be(english);
+            meaning.Examples.Should().Equal(
+                new Example($"Puedo contar hasta {searchTerm} en danés.", $"I can count to {searchTerm} in Danish."),
+                new Example($"Hay {searchTerm} centavos en esa jarra.", $"There are {searchTerm} pennies in that jar."));
+        }
+
+        [TestMethod]
         public async Task LookUpWordAsync_Should_DownloadPageAndCallParser()
         {
             const string headWord = "haj";

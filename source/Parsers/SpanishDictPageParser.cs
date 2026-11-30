@@ -67,10 +67,17 @@ namespace CopyWords.Parsers
         }
 
         /// <summary>
-        /// Gets a string which contains Spanish word.
+        /// Gets the dictionary headword or the original lookup term for a number.
         /// </summary>
         public string ParseHeadword(WordJsonModel wordObj)
         {
+            if (wordObj.sdDictionaryResultsProps?.entry?.neodict is not { Length: > 0 }
+                && wordObj.untextProps?.type == "NUMBER"
+                && !string.IsNullOrWhiteSpace(wordObj.queryText))
+            {
+                return wordObj.queryText;
+            }
+
             return wordObj
                 .resultCardHeaderProps
                 .headwordAndQuickdefsProps
@@ -107,9 +114,16 @@ namespace CopyWords.Parsers
 
         public SpanishDictDefinition ParseDefinition(WordJsonModel wordObj, string? n = null, string? p = null)
         {
-            Neodict[]? neodicts = wordObj.sdDictionaryResultsProps.entry?.neodict;
-            if (neodicts == null)
+            Neodict[]? neodicts = wordObj.sdDictionaryResultsProps?.entry?.neodict;
+            if (neodicts is not { Length: > 0 })
             {
+                if (wordObj.untextProps is { type: "NUMBER" } number
+                    && !string.IsNullOrWhiteSpace(number.translationEs)
+                    && !string.IsNullOrWhiteSpace(number.translationEn))
+                {
+                    return ParseNumberDefinition(number);
+                }
+
                 throw new SpanishDictPageParserException("No 'neodict' entries found in the provided WordJsonModel.");
             }
 
@@ -261,6 +275,21 @@ namespace CopyWords.Parsers
         #endregion
 
         #region Private Methods
+
+        private static SpanishDictDefinition ParseNumberDefinition(UntextProps number)
+        {
+            var examples = (number.examples ?? []).Select(example =>
+                new Models.Example(Original: example.es, Translation: example.en));
+            var meaning = new Meaning(
+                Original: number.translationEn,
+                AlphabeticalPosition: "a",
+                ImageUrl: null,
+                LookupUrl: null,
+                Examples: examples);
+            var context = new SpanishDictContext(ContextEN: "(number)", Position: 1, Meanings: [meaning]);
+
+            return new SpanishDictDefinition(WordES: number.translationEs, PartOfSpeech: "number", Contexts: [context]);
+        }
 
         private static HtmlNodeCollection? FindScripts(string htmlPage)
         {

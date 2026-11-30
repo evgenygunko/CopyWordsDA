@@ -42,6 +42,16 @@ namespace CopyWords.Parsers.Tests
             result.Should().Be(word.ToLower());
         }
 
+        [TestMethod]
+        public void ParseHeadword_For589_ReturnsOriginalLookupTerm()
+        {
+            var parser = new SpanishDictPageParser();
+
+            string result = parser.ParseHeadword(LoadTestObject("589"));
+
+            result.Should().Be("589");
+        }
+
         #endregion
 
         #region ParseSoundURL tests
@@ -61,10 +71,10 @@ namespace CopyWords.Parsers.Tests
         }
 
         [TestMethod]
-        public void ParseSoundURL_WhenNoPronunciationsExist_ReturnNull()
+        [DataRow("costar un ojo de la cara")]
+        [DataRow("589")]
+        public void ParseSoundURL_WhenNoPronunciationsExist_ReturnNull(string word)
         {
-            const string word = "costar un ojo de la cara";
-
             var parser = new SpanishDictPageParser();
             string? result = parser.ParseSoundURL(LoadTestObject(word));
 
@@ -667,13 +677,19 @@ namespace CopyWords.Parsers.Tests
         }
 
         [TestMethod]
-        public void ParseDefinition_For123_ThrowsSpanishDictPageParserException()
+        [DataRow("123", "ciento veintitrés", "one hundred twenty-three")]
+        [DataRow("589", "quinientos ochenta y nueve", "five hundred eighty-nine")]
+        public void ParseDefinition_ForNumberWithoutDictionaryEntry_UsesNumberTranslation(
+            string word, string spanish, string english)
         {
             var parser = new SpanishDictPageParser();
 
-            Action act = () => parser.ParseDefinition(LoadTestObject("123"));
+            SpanishDictDefinition definition = parser.ParseDefinition(LoadTestObject(word));
 
-            act.Should().Throw<Exceptions.SpanishDictPageParserException>();
+            definition.WordES.Should().Be(spanish);
+            definition.PartOfSpeech.Should().Be("number");
+            definition.Contexts.Should().ContainSingle().Which.Meanings.Should().ContainSingle().Which.Original
+                .Should().Be(english);
         }
 
         [TestMethod]
@@ -851,6 +867,16 @@ namespace CopyWords.Parsers.Tests
         #endregion
 
         #region Tests for ParseVariants
+
+        [TestMethod]
+        public void ParseVariants_For589_ReturnsNoVariants()
+        {
+            var parser = new SpanishDictPageParser();
+
+            List<Models.Variant> variants = parser.ParseVariants(LoadTestObject("589"));
+
+            variants.Should().BeEmpty();
+        }
 
         [TestMethod]
         public void ParseVariants_ForPisotear_ReturnsTransitiveVerbVariant()

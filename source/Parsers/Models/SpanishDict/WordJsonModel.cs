@@ -46,6 +46,21 @@ namespace CopyWords.Parsers.Models.SpanishDict
         public string adList { get; set; }
         public Dictionarypossibleresult[] dictionaryPossibleResults { get; set; }
         public Sdinflectionprops sdInflectionProps { get; set; }
+        public UntextProps untextProps { get; set; }
+    }
+
+    public class UntextProps
+    {
+        public string type { get; set; }
+        public string translationEs { get; set; }
+        public string translationEn { get; set; }
+        public UntextExample[] examples { get; set; }
+    }
+
+    public class UntextExample
+    {
+        public string es { get; set; }
+        public string en { get; set; }
     }
 
     public class Wordofthedaydata

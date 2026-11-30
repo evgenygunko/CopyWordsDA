@@ -1,0 +1,274 @@
+{
+    "altLangUrl": "https:\u002F\u002Fwww.ingles.com\u002Ftraductor\u002F589",
+    "wordOfTheDayData": {
+        "image": "https:\u002F\u002Fsd-hegemone-production.sdcdns.com\u002Fios-wotd-images\u002Foriginal\u002F5c7a7b6a-f455-452c-8bba-b65239f2f1bf.png",
+        "imageJPG": "https:\u002F\u002Fsd-hegemone-production.sdcdns.com\u002Fios-wotd-images\u002F400\u002F5c7a7b6a-f455-452c-8bba-b65239f2f1bf.jpg",
+        "imageWEBP": "https:\u002F\u002Fsd-hegemone-production.sdcdns.com\u002Fios-wotd-images\u002F400\u002F5c7a7b6a-f455-452c-8bba-b65239f2f1bf.webp",
+        "imageAVIF": "https:\u002F\u002Fsd-hegemone-production.sdcdns.com\u002Fios-wotd-images\u002F400\u002F5c7a7b6a-f455-452c-8bba-b65239f2f1bf.avif",
+        "wordId": 24600,
+        "wordSource": "descansar",
+        "wordDisplay": "descansar",
+        "translationText": "to rest",
+        "lang": "es",
+        "audioUrl": "https:\u002F\u002Faudio-cdn.sdcdns.com\u002Faudio?lang=es&text=descansar&key=5206b5e978f48e155382a30251f46209",
+        "pronunciations": [
+            {
+                "id": 131,
+                "ipa": "des*kan*ˈsaɾ",
+                "abc": "des*can*ˈsar",
+                "hasVideo": true,
+                "speakerId": 3,
+                "region": "LATAM",
+                "uuid": null,
+                "version": 51,
+                "spa": "dehs*kahn*ˈsahr"
+            },
+            {
+                "id": 13786,
+                "ipa": "des*kan*ˈsaɾ",
+                "abc": "des*can*ˈsar",
+                "hasVideo": true,
+                "speakerId": 7,
+                "region": "SPAIN",
+                "uuid": null,
+                "version": 50,
+                "spa": "dehs*kahn*ˈsahr"
+            }
+        ]
+    },
+    "siteUrlBase": "https:\u002F\u002Fwww.spanishdict.com",
+    "testGroup": 88,
+    "excludeAds": false,
+    "brandKey": "spanishdictionary",
+    "hostConfig": {
+        "authHost": "https:\u002F\u002Fauth.spanishdict.com",
+        "classroomHost": "playground.spanishdict.com",
+        "examplesHost": "examples1.spanishdict.com",
+        "facebookAppId": "123097127645",
+        "googleAppId": "465204375633-gjgdbv90q0mm4fbm5jvrh6gki4dh1a6e.apps.googleusercontent.com",
+        "audioHost": "audio-cdn.sdcdns.com",
+        "hegemoneAssetHost": "sd-hegemone-production.sdcdns.com",
+        "hegemoneApplicationHost": "https:\u002F\u002Fhegemone.cminternal.com",
+        "leaderboardsHost": "leaderboards1.spanishdict.com",
+        "neodarwinAssetHost": "neodarwin-prod.sdcdns.com",
+        "playgroundHost": "playground.spanishdict.com",
+        "scribeHost": "scribe1.spanishdict.com",
+        "siteHost": "site1.spanishdict.com",
+        "suggestHost": "suggest1.spanishdict.com",
+        "traductorHost": "traductor1.spanishdict.com"
+    },
+    "maintenanceMode": false,
+    "learningLang": "es",
+    "uiLang": "en",
+    "isMobile": false,
+    "experimentRegistry": {
+        "sdAdminPanel": false,
+        "sdStickyRightRail": true,
+        "adhesionMarketingInt": 2,
+        "wyzantLandingPage": "ctrl_existing_page",
+        "stripePaymentElement": null,
+        "randomizedExperiments": {
+            "wyzant_landing_page": "ctrl_existing_page"
+        }
+    },
+    "serverNowAtPageview": 1796064877997,
+    "pageCategory": "translation",
+    "isApp": false,
+    "action": "translate",
+    "conjugationProps": {
+        "showVosConjugations": false,
+        "showVosotrosConjugations": true
+    },
+    "genericVideoHeadwordData": {
+        "id": 0,
+        "source": "five hundred eighty-nine",
+        "popularity": 500
+    },
+    "lockedPremiumContentProps": null,
+    "phrases": [],
+    "sdDictionaryResultsProps": {
+        "pronunciationDictionaryLink": {
+            "uiLang": "en",
+            "word": null,
+            "regionChoice": "us",
+            "spellingChoice": "spa",
+            "pronunciationSpellings": [],
+            "wordLang": "en"
+        },
+        "entryLang": "en"
+    },
+    "searchBoxProps": {
+        "initialSearchText": "589",
+        "action": "translate",
+        "searchQuickLinkSections": [
+            {
+                "title": "POPULAR ENGLISH SEARCHES",
+                "action": "translate",
+                "words": [
+                    "take",
+                    "buddy",
+                    "get",
+                    "bear",
+                    "square",
+                    "escape",
+                    "live",
+                    "party"
+                ]
+            },
+            {
+                "title": "SPANISH SLANG",
+                "action": "translate",
+                "words": [
+                    "vato",
+                    "chévere",
+                    "bacano",
+                    "atúquiti",
+                    "guay",
+                    "tqm",
+                    "yuma",
+                    "buco"
+                ]
+            },
+            {
+                "title": "ENGLISH IDIOMS",
+                "action": "translate",
+                "words": [
+                    "witching hour",
+                    "break a leg",
+                    "in a nutshell",
+                    "it's raining cats and dogs"
+                ]
+            },
+            {
+                "title": "SPANISH COMPARISONS",
+                "action": "compare",
+                "words": [
+                    "ser vs estar",
+                    "por vs para",
+                    "saber vs conocer",
+                    "cabra vs chivo"
+                ]
+            }
+        ],
+        "isMTPage": false,
+        "stickySearchBarEnabled": true
+    },
+    "authoringProps": null,
+    "hasBothLangs": false,
+    "dictDefaultLang": "en",
+    "langFrom": "en",
+    "langTo": "es",
+    "navItems": [
+        {
+            "label": "Dictionary",
+            "active": true,
+            "href": "\u002Ftranslate\u002F589",
+            "path": "translate",
+            "token": "589",
+            "isSourceInBothLangs": false,
+            "isVerbInBothLangs": false
+        },
+        {
+            "label": "Examples",
+            "active": false,
+            "href": "\u002Fexamples\u002F589",
+            "path": "examples",
+            "token": "589",
+            "isSourceInBothLangs": false,
+            "isVerbInBothLangs": false
+        }
+    ],
+    "numNeodictTranslations": 0,
+    "partnerBacklinks": null,
+    "queryText": "589",
+    "resultCardHeaderProps": {
+        "headwordAndQuickdefsProps": {
+            "headword": {
+                "displayText": "five hundred eighty-nine",
+                "textToPronounce": "five hundred eighty-nine",
+                "audioUrl": "https:\u002F\u002Faudio-cdn.sdcdns.com\u002Faudio?lang=en&text=five-hundred-eighty-nine&key=d1477815bd66d127a20e6717b5dc8d43",
+                "pronunciations": [],
+                "wordLang": "en",
+                "type": "headword"
+            },
+            "quickdef1": {
+                "displayText": "quinientos ochenta y nueve",
+                "textToPronounce": "quinientos ochenta y nueve",
+                "audioUrl": "https:\u002F\u002Faudio-cdn.sdcdns.com\u002Faudio?lang=es&text=quinientos-ochenta-y-nueve&key=f9b4bf63001e8b523f679c80f13a2bb3",
+                "pronunciations": [],
+                "wordLang": "es",
+                "type": "quickdef1"
+            },
+            "quickdef2": null
+        },
+        "addToListProps": {
+            "word": {
+                "lang": "en"
+            },
+            "userCount": 0,
+            "shouldShow": false,
+            "shouldBeDisabled": true,
+            "initialIsModalOpen": false
+        }
+    },
+    "sdExamplesProps": {
+        "query": "589",
+        "originalQuery": "589",
+        "forcedLanguage": "en",
+        "pageCategory": "translation"
+    },
+    "sdInflectionProps": {
+        "wordLang": "en"
+    },
+    "sdQuicktipProps": null,
+    "sdWordRootProps": {
+        "wordLang": "en"
+    },
+    "untextProps": {
+        "translationEn": "five hundred eighty-nine",
+        "translationEs": "quinientos ochenta y nueve",
+        "examples": [
+            {
+                "en": "I can count to 589 in Danish.",
+                "es": "Puedo contar hasta 589 en danés.",
+                "pos": "noun"
+            },
+            {
+                "en": "There are 589 pennies in that jar.",
+                "es": "Hay 589 centavos en esa jarra.",
+                "pos": "adjective"
+            }
+        ],
+        "type": "NUMBER"
+    },
+    "usageNoteAndArticlesProps": {
+        "linkedArticles": []
+    },
+    "verb": null,
+    "verbLang": "en",
+    "verbMoods": {
+        "Indicative": {
+            "label": {
+                "name": "Indicative of \"undefined\"",
+                "href": "\u002Fguia\u002Fel-indicativo-en-ingles"
+            },
+            "tenses": [
+                {
+                    "name": "presentIndicative",
+                    "title": "Present",
+                    "href": "\u002Fguia\u002Flos-verbos-en-presente"
+                },
+                {
+                    "name": "preteritIndicative",
+                    "title": "Past",
+                    "href": "\u002Fguia\u002Flos-verbos-en-pasado"
+                },
+                {
+                    "name": "futureIndicative",
+                    "title": "Future",
+                    "href": "\u002Fguia\u002Flos-verbos-en-futuro"
+                }
+            ]
+        }
+    }
+}
