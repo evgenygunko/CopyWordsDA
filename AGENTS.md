@@ -17,9 +17,10 @@ Before creating a PR or completing (merging) an existing PR in this repository:
 
 - Ask whether the user wants to run `npm run test:ui:android`, unless they have already answered for this PR operation. If they opt in, run it against the final changes. This builds and deploys the current Debug app and runs the Android Appium tests locally.
 - The Android check uses PowerShell 7 (`pwsh`) on macOS and Windows PowerShell (`powershell.exe`) on Windows. Set `JAVA_HOME` and `ANDROID_HOME`, install Appium and its UiAutomator2 driver, and start one authorized Android emulator or device.
-- If the user opts in, require all UI tests to pass. Failed, skipped, or zero tests do not satisfy this check. Rerun if application or test code changes after validation. If the run is blocked or fails, report what happened and ask whether to proceed.
-- If the user chooses to skip the run, proceed with the other required validation. Record the user's choice or the test outcome in the PR description and final response. Include the timestamped `TestResults/AndroidUI/` directory when generated.
-- This choice applies to the local Codex workflow. Azure DevOps branch policies and the other validation requirements still apply.
+- Before creating a PR from a macOS host, also ask whether the user wants to run `npm run test:ui:macos`, unless they have already answered for this PR creation. Treat this as a separate choice from the Android check. If they opt in, run it against the final changes. It uses PowerShell 7 (`pwsh`), Xcode, and Appium with its Mac2 driver to build and test the Debug Mac Catalyst app.
+- For each suite the user opts into, require all UI tests to pass. Failed, skipped, or zero tests do not satisfy the check. Rerun the affected suites if application or test code changes after validation. If a run is blocked or fails, report what happened and ask whether to proceed.
+- If the user chooses to skip a suite, proceed with the other required validation. Record each applicable suite's outcome or the user's choice to skip in the PR description and final response. Include the timestamped directory under `TestResults/AndroidUI/` or `TestResults/MacOSUI/` when generated.
+- These choices apply to the local Codex workflow. Azure DevOps branch policies and the other validation requirements still apply.
 
 When the user explicitly asks to commit a change and create a pull request:
 

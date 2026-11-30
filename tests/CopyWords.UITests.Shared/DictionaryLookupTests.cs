@@ -3,6 +3,7 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Appium;
 using OpenQA.Selenium.Appium.Android;
 using OpenQA.Selenium.Appium.Android.Enums;
+using OpenQA.Selenium.Appium.Mac;
 using OpenQA.Selenium.Support.UI;
 
 namespace CopyWords.UITests.Shared;
@@ -19,6 +20,7 @@ public class DictionaryLookupTests(string dictionary, string word, bool expectMe
     public void Lookup_ShowsHeadwordAndEnablesSoundButtons()
     {
         bool isAndroid = App is AndroidDriver;
+        bool isMac = App is MacDriver;
         bool useSuggestion = dictionary == "Spanish";
         string ankiOption = isAndroid ? "DictionaryModeSwitch" : "ShowAnkiButtonCheckBox";
         var wait = new WebDriverWait(App, TimeSpan.FromSeconds(15));
@@ -28,31 +30,33 @@ public class DictionaryLookupTests(string dictionary, string word, bool expectMe
         bool originalAnkiOption = IsChecked(Clickable(ankiOption));
         bool originalDanishOption = IsChecked(Clickable(DanishOption));
         bool originalSpanishOption = IsChecked(Clickable(SpanishOption));
-        bool ankiOptionForLookup = !isAndroid;
+        bool ankiOptionForLookup = isMac ? originalAnkiOption : !isAndroid;
 
-        SetChecked(ankiOption, ankiOptionForLookup);
         // The dictionary picker opens only when both dictionaries are enabled.
-        SetChecked(DanishOption, true);
-        SetChecked(SpanishOption, true);
-        CloseSettings();
+        bool settingsChanged = originalAnkiOption != ankiOptionForLookup || !originalDanishOption || !originalSpanishOption;
+        if (settingsChanged)
+        {
+            SetChecked(ankiOption, ankiOptionForLookup);
+            SetChecked(DanishOption, true);
+            SetChecked(SpanishOption, true);
+        }
+        CloseSettings(save: settingsChanged);
 
         try
         {
             Clickable(DictionaryToolbarItem).Click();
-            By dictionaryOption = isAndroid
-                ? MobileBy.AndroidUIAutomator($"new UiSelector().text(\"{dictionary}\")")
-                : By.Name(dictionary);
+            By dictionaryOption = App switch
+            {
+                AndroidDriver => MobileBy.AndroidUIAutomator($"new UiSelector().text(\"{dictionary}\")"),
+                MacDriver => By.XPath($"//XCUIElementTypeButton[@title='{dictionary}']"),
+                _ => By.Name(dictionary),
+            };
             wait.Message = $"The dictionary picker should offer {dictionary}.";
             wait.Until(_ => App.FindElements(dictionaryOption).FirstOrDefault(option =>
                 option.Displayed && option.Enabled &&
-                (isAndroid || option.GetAttribute("AutomationId") != DictionaryToolbarItem)))!.Click();
+                (isAndroid || isMac || option.GetAttribute("AutomationId") != DictionaryToolbarItem)))!.Click();
 
-            FocusLookupInput();
-            App.SwitchTo().ActiveElement().Clear();
-            // Clearing a previous lookup can move focus out of the autocomplete.
-            FocusLookupInput();
-            var input = App.SwitchTo().ActiveElement();
-            input.SendKeys(word);
+            EnterLookupWord();
             if (useSuggestion)
             {
                 if (App is AndroidDriver androidWithPopup)
@@ -61,9 +65,12 @@ public class DictionaryLookupTests(string dictionary, string word, bool expectMe
                     androidWithPopup.SetSetting("enableMultiWindows", true);
                 }
 
-                By suggestion = isAndroid
-                    ? By.XPath($"//android.widget.TextView[@text='{word}']")
-                    : By.XPath($"//Text[@Name='{word}']");
+                By suggestion = App switch
+                {
+                    AndroidDriver => By.XPath($"//android.widget.TextView[@text='{word}']"),
+                    MacDriver => By.XPath($"//XCUIElementTypeStaticText[@label='{word}']"),
+                    _ => By.XPath($"//Text[@Name='{word}']"),
+                };
                 wait.Message = $"The autocomplete should offer '{word}'.";
                 wait.Until(_ => App.FindElements(suggestion)
                     .FirstOrDefault(element => element.Displayed && element.Enabled))!.Click();
@@ -71,20 +78,17 @@ public class DictionaryLookupTests(string dictionary, string word, bool expectMe
                 wait.Message = "The autocomplete dropdown should close after selecting a suggestion.";
                 wait.Until(_ => !App.FindElements(suggestion).Any(element => element.Displayed));
             }
-            else if (App is AndroidDriver android)
-            {
-                android.PressKeyCode((int)AndroidKeyCode.Keycode_ENTER);
-            }
-            else
-            {
-                input.SendKeys(Keys.Enter);
-            }
 
             wait.Message = $"The lookup should display a headword containing '{word}'.";
             wait.Until(_ =>
             {
                 var label = FindByAutomationId("HeadwordLabel");
-                string text = isAndroid ? label.Text : label.GetAttribute("Name");
+                string text = App switch
+                {
+                    AndroidDriver => label.Text,
+                    MacDriver => label.GetAttribute("label"),
+                    _ => label.GetAttribute("Name"),
+                };
                 return label.Displayed && text.Contains(word, StringComparison.OrdinalIgnoreCase);
             });
 
@@ -114,13 +118,53 @@ public class DictionaryLookupTests(string dictionary, string word, bool expectMe
         }
         finally
         {
-            if (originalAnkiOption != ankiOptionForLookup || !originalDanishOption || !originalSpanishOption)
+            if (settingsChanged)
             {
                 Clickable("SettingsToolbarItem").Click();
                 SetChecked(ankiOption, originalAnkiOption);
                 SetChecked(DanishOption, originalDanishOption);
                 SetChecked(SpanishOption, originalSpanishOption);
                 CloseSettings();
+            }
+        }
+
+        void EnterLookupWord()
+        {
+            if (isMac)
+            {
+                var autocomplete = Clickable("LookupAutocomplete");
+                autocomplete.FindElement(By.XPath(".//XCUIElementTypeTextField")).Click();
+                // Syncfusion can recreate the native editor on focus. Send keys to the focused control.
+                const int commandModifier = 1 << 4;
+                var selectAll = new Dictionary<string, object>
+                {
+                    ["key"] = "a",
+                    ["modifierFlags"] = commandModifier
+                };
+                SendMacKeys([selectAll, .. word.Select(character => character.ToString())]);
+                if (!useSuggestion)
+                {
+                    SendMacKeys(["XCUIKeyboardKeyReturn"]);
+                }
+                return;
+            }
+
+            FocusLookupInput();
+            App.SwitchTo().ActiveElement().Clear();
+            // Clearing a previous lookup can move focus out of the autocomplete.
+            FocusLookupInput();
+            var input = App.SwitchTo().ActiveElement();
+            input.SendKeys(word);
+            if (!useSuggestion)
+            {
+                if (App is AndroidDriver android)
+                {
+                    android.PressKeyCode((int)AndroidKeyCode.Keycode_ENTER);
+                }
+                else
+                {
+                    input.SendKeys(Keys.Enter);
+                }
             }
         }
 
@@ -133,6 +177,11 @@ public class DictionaryLookupTests(string dictionary, string word, bool expectMe
             editor.Click();
         }
 
+        void SendMacKeys(object[] keys) => App.ExecuteScript("macos: keys", new Dictionary<string, object>
+        {
+            ["keys"] = keys
+        });
+
         AppiumElement Clickable(string id)
         {
             wait.Message = $"{id} should be visible and enabled.";
@@ -143,27 +192,35 @@ public class DictionaryLookupTests(string dictionary, string word, bool expectMe
             })!;
         }
 
-        bool IsChecked(AppiumElement element) => isAndroid
-            ? string.Equals(element.GetAttribute("checked"), "true", StringComparison.OrdinalIgnoreCase)
-            : element.Selected;
+        bool IsChecked(AppiumElement element) => App switch
+        {
+            AndroidDriver => string.Equals(element.GetAttribute("checked"), "true", StringComparison.OrdinalIgnoreCase),
+            MacDriver => element.GetAttribute("value") == "1",
+            _ => element.Selected,
+        };
 
         void SetChecked(string id, bool value)
         {
             var element = Clickable(id);
-            if (IsChecked(element) != value)
+            if (IsChecked(element) == value)
             {
-                element.Click();
+                return;
             }
 
+            element.Click();
             wait.Message = $"{id} should be {(value ? "checked" : "unchecked")}.";
             wait.Until(_ => IsChecked(FindByAutomationId(id)) == value);
         }
 
-        void CloseSettings()
+        void CloseSettings(bool save = true)
         {
             if (isAndroid)
             {
                 App.Navigate().Back();
+            }
+            else if (isMac)
+            {
+                ClickMacSettingsButton(save ? "SaveSettingsButton" : "CancelSettingsButton");
             }
             else
             {
@@ -171,6 +228,11 @@ public class DictionaryLookupTests(string dictionary, string word, bool expectMe
                 App.ExecuteScript("windows: invoke", FindByAutomationId("SaveSettingsButton"));
             }
 
+            if (isMac)
+            {
+                wait.Message = "Settings should close and return to the lookup page.";
+                wait.Until(_ => FindAllByAutomationId("SettingsTitle").Count == 0);
+            }
             Clickable(DictionaryToolbarItem);
         }
     }

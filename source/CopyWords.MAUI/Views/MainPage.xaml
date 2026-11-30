@@ -52,7 +52,7 @@
             </ToolbarItem.IconImageSource>
         </ToolbarItem>
 
-        <ToolbarItem AutomationId="SettingsToolbarItem" Command="{Binding ShowSettingsDialogCommand}">
+        <ToolbarItem AutomationId="SettingsToolbarItem" Text="{OnPlatform MacCatalyst=Settings}" Command="{Binding ShowSettingsDialogCommand}">
             <ToolbarItem.IconImageSource>
                 <FontImageSource
                     FontFamily="MaterialIconsOutlined-Regular"

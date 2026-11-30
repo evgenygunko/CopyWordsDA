@@ -162,6 +162,32 @@ public abstract class BaseTest
         return elements;
     }
 
+    protected void ClickMacSettingsButton(string id)
+    {
+        var settings = FindByAutomationId("SettingsTitle");
+        var wait = new WebDriverWait(App, TimeSpan.FromSeconds(10))
+        {
+            Message = $"The settings button {id} should be reachable by scrolling."
+        };
+        var button = wait.Until(_ =>
+        {
+            var element = FindByAutomationId(id);
+            if (string.Equals(element.GetAttribute("hittable"), "true", StringComparison.OrdinalIgnoreCase))
+            {
+                return element;
+            }
+
+            App.ExecuteScript("macos: scroll", new Dictionary<string, object>
+            {
+                ["elementId"] = settings.Id,
+                ["deltaX"] = 0,
+                ["deltaY"] = -600
+            });
+            return null;
+        });
+        button!.Click();
+    }
+
     protected void DismissAlert()
     {
         if (App is WindowsDriver)

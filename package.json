@@ -7,6 +7,7 @@
     "deploy:android": "node scripts/Run-PowerShell.cjs scripts/Deploy-App.ps1 -Platform Android",
     "deploy:windows": "powershell -NoProfile -File scripts/Deploy-App.ps1 -Platform Windows",
     "test:ui:android": "node scripts/Run-PowerShell.cjs scripts/Test-AndroidUI.ps1",
+    "test:ui:macos": "node scripts/Run-PowerShell.cjs scripts/Test-MacOSUI.ps1",
     "test:ui:windows": "npm run deploy:windows && dotnet test tests/CopyWords.UITests.Windows/CopyWords.UITests.Windows.csproj",
     "prettier:check": "prettier --check .",
     "prettier:write": "prettier --write .",

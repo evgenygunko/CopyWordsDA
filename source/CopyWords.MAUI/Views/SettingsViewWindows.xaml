@@ -189,6 +189,7 @@
                         </Grid.ColumnDefinitions>
 
                         <Entry Grid.Column="0"
+                               AutomationId="AnkiMediaPathEntry"
                                IsEnabled="{Binding ShowAnkiButton}"
                                Style="{StaticResource InputEntryStyle}"
                                Text="{Binding AnkiSoundsFolder}" />
