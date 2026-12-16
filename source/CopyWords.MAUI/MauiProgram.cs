@@ -52,7 +52,7 @@ public static class MauiProgram
             .ConfigureSyncfusionToolkit()
             .ConfigureSyncfusionCore()
             .UseMauiCommunityToolkit(options => options.SetShouldEnableSnackbarOnWindows(true))
-            .UseMauiCommunityToolkitMediaElement(isAndroidForegroundServiceEnabled: true);
+            .UseMauiCommunityToolkitMediaElement(isAndroidForegroundServiceEnabled: false);
 
         if (!string.IsNullOrEmpty(globalSettings.SentryDsn))
         {
