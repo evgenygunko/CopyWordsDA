@@ -60,11 +60,12 @@
                         </Label>
 
                         <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="2"
-                                    Margin="8,0,0,0"
+                                    Margin="{OnPlatform '8,0,0,0', Android='9,0,0,0'}"
                                     IsVisible="{Binding ImageUrl, Converter={StaticResource IsStringNotNullOrWhiteSpaceConverter}}">
 
                             <!-- If ShowCheckBoxes is true, show the checkbox -->
                             <CheckBox x:Name="checkBox"
+                                    Margin="{OnPlatform 0, Android='-8,0,-8,0'}"
                                     IsVisible="{Binding ShowCheckBoxes}"
                                     IsChecked="{Binding IsImageChecked}" />
 
