@@ -85,6 +85,7 @@
 
                                 <Image AutomationId="MeaningImage"
                                     Source="{Binding ImageUrl, FallbackValue='https://d25rq8gxcq0p71.cloudfront.net/dictionary-images/300/5bf100e5-da54-4be6-a55c-281edcd08b10.jpg'}"
+                                    PropertyChanged="OnMeaningImagePropertyChanged"
                                     MaximumHeightRequest="150"
                                     MaximumWidthRequest="150"
                                     HorizontalOptions="Start"/>
