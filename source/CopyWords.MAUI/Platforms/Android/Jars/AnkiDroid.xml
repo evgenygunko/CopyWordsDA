@@ -1,0 +1,4 @@
+<metadata>
+  <!-- Kotlin Companion fields conflict with nested types of the same name. -->
+  <remove-node path="/api/package[@name='com.ichi2.anki.api']/class/field[@name='Companion']" />
+</metadata>

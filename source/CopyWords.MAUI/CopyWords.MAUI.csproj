@@ -90,7 +90,14 @@
     <RuntimeIdentifier>$(RuntimeIdentifierOverride)</RuntimeIdentifier>
   </PropertyGroup>
 
+  <!-- The AnkiDroid parser skips Kotlin $ methods before binding transforms run.
+       Keep the warnings in real builds without blocking C# project detection. -->
+  <PropertyGroup Condition="'$(DesignTimeBuild)' == 'true' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);BG8605;BG8606</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+
   <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <TransformFile Include="Platforms\Android\Jars\AnkiDroid.xml" />
     <AndroidLibrary Include="Platforms\Android\Jars\ankidroid-api.aar" Bind="true" />
   </ItemGroup>
 
