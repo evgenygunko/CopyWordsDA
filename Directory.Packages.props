@@ -32,9 +32,9 @@
          Known vulnerabilities remain in 3.1.12; the specific audit suppressions below accept that risk.
          https://github.com/SixLabors/docs/blob/main/articles/imagesharp/index.md -->
     <PackageVersion Include="SixLabors.ImageSharp" Version="[3.1.12]" />
-    <PackageVersion Include="Syncfusion.Licensing" Version="36.1.28" />
-    <PackageVersion Include="Syncfusion.Maui.Expander" Version="36.1.28" />
-    <PackageVersion Include="Syncfusion.Maui.Inputs" Version="36.1.28" />
+    <PackageVersion Include="Syncfusion.Licensing" Version="36.1.30" />
+    <PackageVersion Include="Syncfusion.Maui.Expander" Version="36.1.30" />
+    <PackageVersion Include="Syncfusion.Maui.Inputs" Version="36.1.30" />
     <PackageVersion Include="Syncfusion.Maui.Toolkit" Version="1.0.13" />
   </ItemGroup>
   <ItemGroup>
