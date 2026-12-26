@@ -18,6 +18,13 @@ The goal is to illustrate individual Danish dictionary meanings in CopyWords. **
 
 Use mocked LLM responses for automated tests covering multiple meanings, reordered IDs, skips, failures, and non-Danish requests. Check the v3 JSON round trip across both repos. Document how to point the Debug client at the updated backend and verify a normal Danish lookup.
 
+### Try step 1 on Mac Catalyst
+
+1. From the Translations root, run `dotnet run --project source/TranslatorApp --launch-profile https` with the usual local settings and a trusted development certificate. Use the HTTPS URL printed at startup (the profile defaults to `https://localhost:7113`).
+2. In your existing `source/CopyWords.MAUI/appsettings.Local.json`, set `TranslatorAppUrl` to that base URL. Check that `TranslatorAppRequestCode` matches the backend's `GlobalSettings.RequestSecretCode`. Keep the other local settings in place. The app embeds this file at build time.
+3. From CopyWordsDA, run `dotnet build source/CopyWords.MAUI/CopyWords.MAUI.csproj -c Debug -f net11.0-maccatalyst -t:Run`. Select Danish and look up _skat_ in the ordinary search box. Check the API log for `POST /api/v3/Translation/LookUpWord`. Enable `enable-danish-image-phrases` for the backend in LaunchDarkly before looking up the word.
+4. Look for an italic English phrase under the treasure sense. The tax sense should have no phrase or image. Try _cykel_ for a concrete noun. Compare the meanings with the response field `definition.contexts[].meanings[].imageSearchPhrase`. A missing or null value hides the label. Copy a meaning to verify that the phrase stays out of the card.
+
 **Decision point** — Let the user try Danish words in the app and judge the phrases and blanks. Wait for explicit approval before starting Wikimedia search.
 
 ## 2. Find Wikimedia candidates

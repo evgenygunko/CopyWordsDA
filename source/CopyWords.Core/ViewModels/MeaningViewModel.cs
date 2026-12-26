@@ -7,6 +7,8 @@ namespace CopyWords.Core.ViewModels
 {
     public partial class MeaningViewModel : ObservableObject
     {
+        public string? ImageSearchPhrase { get; }
+
         public event EventHandler<string> MeaningLookupClicked = default!;
 
         public MeaningViewModel(
@@ -15,6 +17,7 @@ namespace CopyWords.Core.ViewModels
             bool showCheckBoxes)
         {
             Original = meaning.Original;
+            ImageSearchPhrase = meaning.ImageSearchPhrase;
 
             Translation = meaning.Translation ?? string.Empty;
 

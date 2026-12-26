@@ -95,6 +95,9 @@
                         </HorizontalStackLayout>
                     </Grid>
 
+                    <Label Text="{Binding ImageSearchPhrase}"
+                           IsVisible="{Binding ImageSearchPhrase, Converter={StaticResource IsStringNotNullOrWhiteSpaceConverter}}"
+                           FontAttributes="Italic" TextColor="{DynamicResource SecondaryTextColor}" />
                     <!--Examples -->
                     <ExamplesView Margin="{Binding ExamplesMargin}" />
                 </VerticalStackLayout>

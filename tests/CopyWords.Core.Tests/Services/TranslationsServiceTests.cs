@@ -42,6 +42,21 @@ namespace CopyWords.Core.Tests.Services
                     CreateParserWordModel(ParserSourceLanguage.Danish, searchTerm));
         }
 
+        [TestMethod]
+        [DataRow(",\"imageSearchPhrase\":\"gold coins\"", "gold coins")]
+        [DataRow("", null)]
+        public async Task LookUpWordAsync_ReadsOptionalV3Phrase(string field, string? expected)
+        {
+            string json = $$"""
+                {"word":"skat","sourceLanguage":0,"definition":{"headword":{"original":"skat"},
+                "contexts":[{"meanings":[{"original":"kostbarheder","examples":[]{{field}}} ]} ]} }
+                """;
+            var service = CreateTranslationsService(CreateMockHttpClient(HttpStatusCode.OK, json));
+            var result = await service.LookUpWordAsync("skat", CancellationToken.None);
+            var meaning = result!.Definition.Contexts.Single().Meanings.Single();
+            meaning.ImageSearchPhrase.Should().Be(expected);
+        }
+
         #region Tests for LookUpWordAsync
 
         [TestMethod]
