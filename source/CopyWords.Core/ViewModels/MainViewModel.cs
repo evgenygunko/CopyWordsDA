@@ -24,6 +24,7 @@ namespace CopyWords.Core.ViewModels
         private readonly IConnectivityService _connectivityService;
         private readonly IDeviceInfo _deviceInfo;
         private readonly ITranslationRefreshState _translationRefreshState;
+        private readonly ILaunchDarklyService _launchDarklyService;
 
         private readonly IWordViewModel _wordViewModel;
 
@@ -42,7 +43,8 @@ namespace CopyWords.Core.ViewModels
             IConnectivityService connectivityService,
             IDeviceInfo deviceInfo,
             IWordViewModel wordViewModel,
-            ITranslationRefreshState translationRefreshState)
+            ITranslationRefreshState translationRefreshState,
+            ILaunchDarklyService launchDarklyService)
         {
             _settingsService = settingsService;
             _dialogService = dialogService;
@@ -59,6 +61,7 @@ namespace CopyWords.Core.ViewModels
 
             _wordViewModel = wordViewModel;
             _translationRefreshState = translationRefreshState;
+            _launchDarklyService = launchDarklyService;
 
             SearchWord = string.Empty;
         }
@@ -412,7 +415,8 @@ namespace CopyWords.Core.ViewModels
                         wordModel.Definition,
                         wordModel.SourceLanguage,
                         showCheckBoxes,
-                        _settingsService.GetDestinationLanguage());
+                        _settingsService.GetDestinationLanguage(),
+                        ShouldShowImageUrl(wordModel.SourceLanguage));
                     definitionVM.MeaningLookupClicked += async (sender, url) =>
                     {
                         Debug.WriteLine($"Meaning lookup clicked, will lookup '{url}'");
@@ -512,6 +516,19 @@ namespace CopyWords.Core.ViewModels
         #endregion
 
         #region Private Methods
+
+        private bool ShouldShowImageUrl(SourceLanguage language)
+        {
+            try
+            {
+                return language == SourceLanguage.Danish && _launchDarklyService.GetBooleanFlag("enable-danish-image-phrases");
+            }
+            catch (LaunchDarklyGetFlagException ex)
+            {
+                Debug.WriteLine(ex.Message);
+                return false;
+            }
+        }
 
         private void ClearUI()
         {

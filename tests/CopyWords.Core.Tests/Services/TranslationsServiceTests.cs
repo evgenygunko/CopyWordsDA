@@ -43,9 +43,9 @@ namespace CopyWords.Core.Tests.Services
         }
 
         [TestMethod]
-        [DataRow(",\"imageSearchPhrase\":\"gold coins\"", "gold coins")]
+        [DataRow(",\"imageUrl\":\"https://example.org/coins.jpg\"", "https://example.org/coins.jpg")]
         [DataRow("", null)]
-        public async Task LookUpWordAsync_ReadsOptionalV3Phrase(string field, string? expected)
+        public async Task LookUpWordAsync_ReadsOptionalV3ImageUrl(string field, string? expected)
         {
             string json = $$"""
                 {"word":"skat","sourceLanguage":0,"definition":{"headword":{"original":"skat"},
@@ -54,7 +54,26 @@ namespace CopyWords.Core.Tests.Services
             var service = CreateTranslationsService(CreateMockHttpClient(HttpStatusCode.OK, json));
             var result = await service.LookUpWordAsync("skat", CancellationToken.None);
             var meaning = result!.Definition.Contexts.Single().Meanings.Single();
-            meaning.ImageSearchPhrase.Should().Be(expected);
+            meaning.ImageUrl.Should().Be(expected);
+        }
+
+        [TestMethod]
+        public async Task LookUpWordAsync_OnlyDisplaysSelectedDanishImagesOnTheirOwnMeanings()
+        {
+            const string json = """
+                {"word":"skat","sourceLanguage":0,"definition":{"headword":{"original":"skat"},
+                "contexts":[{"meanings":[
+                    {"original":"afgift","examples":[],"imageUrl":null},
+                    {"original":"kostbarheder","examples":[],"imageUrl":"https://example.org/treasure.jpg"}
+                ]}]}}
+                """;
+            var service = CreateTranslationsService(CreateMockHttpClient(HttpStatusCode.OK, json));
+            var result = await service.LookUpWordAsync("skat", CancellationToken.None);
+
+            var meanings = result!.Definition.Contexts.Single().Meanings
+                .Select(meaning => new CopyWords.Core.ViewModels.MeaningViewModel(meaning, ParserSourceLanguage.Danish, true));
+            meanings.Select(meaning => meaning.ImageUrlLabel).Should().Equal("ImageURL: <Empty>", "ImageURL: https://example.org/treasure.jpg");
+            meanings.Select(meaning => meaning.ImageUrl).Should().Equal("", "https://example.org/treasure.jpg");
         }
 
         #region Tests for LookUpWordAsync

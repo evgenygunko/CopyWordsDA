@@ -13,7 +13,8 @@ namespace CopyWords.Core.ViewModels
             Definition definition,
             SourceLanguage sourceLanguage,
             bool showCheckBoxes,
-            string destinationLanguage)
+            string destinationLanguage,
+            bool showImageUrl = false)
         {
             HeadwordViewModel = new HeadwordViewModel(definition.Headword, sourceLanguage, showCheckBoxes, destinationLanguage);
 
@@ -23,7 +24,7 @@ namespace CopyWords.Core.ViewModels
             ContextViewModels.Clear();
             foreach (var context in definition.Contexts)
             {
-                var contextVM = new ContextViewModel(context, sourceLanguage, showCheckBoxes);
+                var contextVM = new ContextViewModel(context, sourceLanguage, showCheckBoxes, showImageUrl);
                 contextVM.MeaningLookupClicked += (sender, url) => MeaningLookupClicked?.Invoke(sender, url);
                 ContextViewModels.Add(contextVM);
             }

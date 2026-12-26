@@ -259,6 +259,29 @@ namespace CopyWords.Core.Tests.ViewModels
         #region Tests for LookUpAsync
 
         [TestMethod]
+        [DataRow(SourceLanguage.Danish, true, true)]
+        [DataRow(SourceLanguage.Danish, false, false)]
+        [DataRow(SourceLanguage.Spanish, true, false)]
+        public async Task LookUpAsync_ShowsImageUrlLabelOnlyForFlaggedDanishLookups(SourceLanguage language, bool enabled, bool visible)
+        {
+            var word = _fixture.Create<WordModel>() with { SourceLanguage = language };
+            _fixture.Freeze<Mock<ISettingsService>>().Setup(x => x.GetSelectedParser()).Returns(language.ToString());
+            _fixture.Freeze<Mock<ILaunchDarklyService>>()
+                .Setup(x => x.GetBooleanFlag("enable-danish-image-phrases", false)).Returns(enabled);
+            _fixture.Freeze<Mock<ITranslationsService>>()
+                .Setup(x => x.LookUpWordAsync(It.IsAny<string>(), It.IsAny<CancellationToken>())).ReturnsAsync(word);
+            var wordViewModel = _fixture.Freeze<Mock<IWordViewModel>>();
+            var sut = _fixture.Create<MainViewModel>();
+            sut.IsBusy = false;
+            sut.SearchWord = word.Word;
+
+            await sut.LookUpAsync();
+
+            wordViewModel.Verify(x => x.SetDefinition(It.Is<DefinitionViewModel>(definition =>
+                definition.ContextViewModels.SelectMany(context => context.MeaningViewModels).Any(meaning => meaning.ShowImageUrl == visible))));
+        }
+
+        [TestMethod]
         public async Task LookUpAsync_Should_SetWordViewModelProperty()
         {
             // Arrange

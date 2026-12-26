@@ -11,7 +11,8 @@ namespace CopyWords.Core.ViewModels
         public ContextViewModel(
             Context context,
             SourceLanguage sourceLanguage,
-            bool showCheckBoxes)
+            bool showCheckBoxes,
+            bool showImageUrl = false)
         {
             if (!string.IsNullOrEmpty(context.Position))
             {
@@ -27,7 +28,7 @@ namespace CopyWords.Core.ViewModels
             MeaningViewModels.Clear();
             foreach (var meanings in context.Meanings)
             {
-                var meaningVM = new MeaningViewModel(meanings, sourceLanguage, showCheckBoxes);
+                var meaningVM = new MeaningViewModel(meanings, sourceLanguage, showCheckBoxes, showImageUrl);
                 meaningVM.MeaningLookupClicked += (sender, url) => MeaningLookupClicked?.Invoke(sender, url);
                 MeaningViewModels.Add(meaningVM);
             }

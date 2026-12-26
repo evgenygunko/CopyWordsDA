@@ -104,9 +104,7 @@ Include the input headword, part of speech and definition from the enclosing def
 
 ## 5. Display Danish pictures
 
-**CopyWordsDA** — Append `includeImages=true` to the existing lookup URL only for Danish lookups and read the optional metadata. Use the existing [meaning image controls](source/CopyWords.MAUI/Views/MeaningsView.xaml). Keep the review metadata available to the meaning view model for step 6.
-
-- Treat missing review metadata as unavailable for reporting. Test older responses, blank images, repeat lookups, and multiple meanings. Verify Spanish pictures, clipboard copying, and Anki media export.
+**CopyWordsDA** — Use the existing [meaning image controls](source/CopyWords.MAUI/Views/MeaningsView.xaml).
 
 ## 6. Report and suppress wrong images
 

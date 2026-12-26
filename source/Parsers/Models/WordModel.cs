@@ -32,8 +32,7 @@
         string? Tag,
         string? ImageUrl,
         string? LookupUrl,
-        IEnumerable<Example> Examples,
-        string? ImageSearchPhrase = null);
+        IEnumerable<Example> Examples);
 
     public record Example(
         string Original,
