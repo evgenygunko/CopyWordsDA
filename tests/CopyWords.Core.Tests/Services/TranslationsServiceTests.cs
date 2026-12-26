@@ -72,7 +72,6 @@ namespace CopyWords.Core.Tests.Services
 
             var meanings = result!.Definition.Contexts.Single().Meanings
                 .Select(meaning => new CopyWords.Core.ViewModels.MeaningViewModel(meaning, ParserSourceLanguage.Danish, true));
-            meanings.Select(meaning => meaning.ImageUrlLabel).Should().Equal("ImageURL: <Empty>", "ImageURL: https://example.org/treasure.jpg");
             meanings.Select(meaning => meaning.ImageUrl).Should().Equal("", "https://example.org/treasure.jpg");
         }
 

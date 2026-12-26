@@ -95,9 +95,6 @@
                         </HorizontalStackLayout>
                     </Grid>
 
-                    <Label Text="{Binding ImageUrlLabel}"
-                           IsVisible="{Binding ShowImageUrl}"
-                           FontAttributes="Italic" TextColor="{DynamicResource SecondaryTextColor}" />
                     <!--Examples -->
                     <ExamplesView Margin="{Binding ExamplesMargin}" />
                 </VerticalStackLayout>

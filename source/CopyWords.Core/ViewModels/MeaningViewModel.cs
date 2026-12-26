@@ -12,8 +12,7 @@ namespace CopyWords.Core.ViewModels
         public MeaningViewModel(
             Meaning meaning,
             SourceLanguage sourceLanguage,
-            bool showCheckBoxes,
-            bool showImageUrl = false)
+            bool showCheckBoxes)
         {
             Original = meaning.Original;
 
@@ -30,7 +29,6 @@ namespace CopyWords.Core.ViewModels
 
             Tag = meaning.Tag ?? string.Empty;
             ImageUrl = meaning.ImageUrl ?? string.Empty;
-            ShowImageUrl = showImageUrl;
             LookupUrl = meaning.LookupUrl ?? string.Empty;
 
             ExampleViewModels.Clear();
@@ -63,12 +61,7 @@ namespace CopyWords.Core.ViewModels
         [ObservableProperty]
         public partial string Tag { get; set; }
 
-        public bool ShowImageUrl { get; }
-
-        public string ImageUrlLabel => string.IsNullOrWhiteSpace(ImageUrl) ? "ImageURL: <Empty>" : $"ImageURL: {ImageUrl}";
-
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(ImageUrlLabel))]
         public partial string ImageUrl { get; set; }
 
         [ObservableProperty]
